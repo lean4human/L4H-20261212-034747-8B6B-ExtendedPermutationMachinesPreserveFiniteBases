@@ -24,6 +24,30 @@
           "value": "该问题考察容器可以从前端多个位置弹出元素时，容器的有限禁用模式能否保证所有可能输出也可用有限禁用模式刻画。"
         }
       },
+      "review": {
+        "boundary_cases": "The single-position limit recovers ordinary restricted-container machines. An empty input has the empty output if empty storage is permitted. The empty container class yields no legal runs, and the empty pattern alone excludes every output.",
+        "correspondence": {
+          "conclusion": "There exists a finite set of forbidden permutation patterns such that an arbitrary permutation is generated exactly when it avoids every member of the set.",
+          "correspondence": "Finite avoidance presentations represent exactly the finitely based classes. Uniformly shifting labels to start at zero preserves every comparison, and the three step branches preserve the positions and direction of every machine operation.",
+          "definitions": "A permutation uses distinct labels covering a finite initial segment. Containment selects an increasing subsequence with the same relative order. The container class and the output class are specified by pattern avoidance.",
+          "hypotheses": "The container class has a finite basis and the maximum number of front positions available for a pop is a positive integer. At each state the container must satisfy the same relative-order restriction.",
+          "reviewer": "site-review-65Hu03JGkOHCmRBfDkTtsdzDSz6vpZSqOisv0Qh6qhY",
+          "scope": "The proposition records Vatter’s explicit finite-basis subquestion. The preceding numbered question requests an analogous general basis theorem, and the earlier single-position theorem and special stack calculation supply partial results.",
+          "source_statement": "Vincent Vatter’s version two, page twenty-eight, asks immediately after Problem Five dot Thirteen whether each extended machine with a finitely based container class generates a class with a finite basis."
+        },
+        "dependencies": "The frozen definition imports Mathlib and uses standard finite sets, list operations, finite index types, and reflexive transitive closure. The paper supplies the mathematical definitions and the named partial literature results.",
+        "domains": "The input ranges over all finite avoidance presentations with valid permutation patterns and all positive natural pop ranges. Outputs range over permutations of arbitrary finite length.",
+        "evidence": {
+          "audit_sha256": "9a1b856ba0d63f85aa04fce6e273ffe1940d50d5459173c5499e2bd7eb033ac3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "399477b8edf03ffdc300896a7d2d225e13cd0f871b273db7983ca21663845fa1"
+        },
+        "nonvacuity": "The unrestricted container permits all permutations, while a container restricted to the empty permutation permits identity outputs through bypass at each length. Both are valid finite presentations.",
+        "preparer": "site-publication-b7bdead5997bcece7ed388754d0b5a958ca2dc93",
+        "reviewer": "site-review-65Hu03JGkOHCmRBfDkTtsdzDSz6vpZSqOisv0Qh6qhY",
+        "source_sha256": "df288388e24973650914ddd1ef0efbcb7966f9aaac7f75f082be736e8064e10b",
+        "target_digest": "9044e7972e11cefd87da0a62b635415bbaf01ebd72fa0330c9593b6fef1ef353"
+      },
       "source": {
         "authors": [
           "Vincent Vatter"
@@ -34,7 +58,7 @@
         "revision": "b7bdead5997bcece7ed388754d0b5a958ca2dc93",
         "sha256": "df288388e24973650914ddd1ef0efbcb7966f9aaac7f75f082be736e8064e10b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9044e7972e11cefd87da0a62b635415bbaf01ebd72fa0330c9593b6fef1ef353"
     }
   }
