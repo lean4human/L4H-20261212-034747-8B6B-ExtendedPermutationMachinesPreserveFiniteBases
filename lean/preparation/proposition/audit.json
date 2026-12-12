@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty pattern embeds into every word. An empty forbidden set imposes no restriction, and forbidding the empty pattern presents the empty class.",
+      "clause": "pattern-order-and-basis",
+      "conclusion": "Finite forbidden sets suffice for finite bases. Every minimal excluded permutation containing a listed forbidden pattern must equal that pattern, so the minimal basis is finite.",
+      "definitions": "Distinct entries below the list length encode exactly one zero-based permutation. Relative value comparisons implement standardization on any container word.",
+      "dependencies": "Lean uses finite sets, lists, finite position types, and StrictMono from Mathlib to implement the pattern order given in the paper on pages two and three.",
+      "hypotheses": "Every member of the finite input set is required to be a permutation. The container invariant uses avoidance on the standardized relative order of its distinct entries.",
+      "nonvacuity": "Taking no forbidden patterns admits all permutations. Forbidding the one-entry permutation admits exactly the empty permutation, giving a distinct permitted container class.",
+      "quantifiers": "Pattern containment ranges over strictly increasing position maps and checks the relative value order for every pair of selected positions.",
+      "scope_and_credit": "The general definitions on pages two and three supply the meaning of class and basis for Vincent Vatter’s finite-basis question on page twenty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pop range of one recovers the leftmost pop, and a range longer than the stored entries permits any extant entry. Zero falls outside the positive range.",
+      "clause": "container-class-and-positive-pop-range",
+      "conclusion": "The output basis obligation applies to every indicated class and every positive pop range, with the finite witness allowed to depend on both.",
+      "definitions": "Any finite basis presents its permutation class by pattern avoidance, and any finite avoidance presentation has a finite minimal basis.",
+      "dependencies": "The Lean quantifiers use Mathlib finite sets and natural numbers. The ordinary machine definition and its extension appear on pages twenty-three and twenty-eight.",
+      "hypotheses": "The validity premise restricts only the input patterns to permutations. Positivity is imposed on the pop range independently of the container class.",
+      "nonvacuity": "The premises have concrete instances, including an empty input pattern set with a pop range of one and the same set with a pop range of two.",
+      "quantifiers": "The proposition quantifies over every finite set of valid patterns and every positive natural number as the pop range.",
+      "scope_and_credit": "Vatter asks for all finitely based container classes in the unnumbered question. The positive pop range includes the earlier single-position model as stated on page twenty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero, reflexivity gives the empty output whenever the empty container is allowed. For an empty container class, the initial invariant disallows all runs.",
+      "clause": "initial-configuration",
+      "conclusion": "Reachability starts at that exact input, container, and output. It expresses generation from the identity permutation.",
+      "definitions": "List.range gives consecutive zero-based input in increasing order. Adding one to each label gives the paper’s increasing input and preserves relative order.",
+      "dependencies": "The reachability relation is the reflexive transitive closure of the step relation, and List.range supplies the initial order.",
+      "hypotheses": "The initial container and initial output are empty, and the empty container satisfies the chosen avoidance condition for a legal run.",
+      "nonvacuity": "When the container class contains the empty permutation, a sequence of bypass moves reaches the increasing output at any length.",
+      "quantifiers": "The initial configuration is selected for each candidate output of arbitrary finite length, and its input length equals that length.",
+      "scope_and_credit": "Vatter defines generation from the identity on page nineteen and uses that convention again for restricted containers on page twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty container is included in this test at both endpoints. A pop preserves avoidance by passage to a subsequence and a bypass keeps the container fixed.",
+      "clause": "container-invariant",
+      "conclusion": "The separate initial test and each step’s check of the next container enforce the source’s condition throughout the entire finite run.",
+      "definitions": "The middle component of the state is the left-to-right container word. Pattern avoidance tests its standardization without changing positions.",
+      "dependencies": "The invariant uses the local avoids definition and the middle component of the state product. The initial condition is stated in the generates definition.",
+      "hypotheses": "The input pattern set consists of valid permutations. The moves preserve distinct labels because each move transfers exactly one existing value.",
+      "nonvacuity": "For the class of all permutations the invariant permits any relative order, while a container that allows only the empty permutation permits bypass runs.",
+      "quantifiers": "The condition applies to the container after every legal move, and the initial configuration satisfies the same condition.",
+      "scope_and_credit": "Page twenty-three explicitly requires relative-order membership in the container class at all times. Page twenty-eight retains that condition for the extended machine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty initial segment permits insertion at the left edge. An empty final segment permits insertion at the right edge, including the initially empty container.",
+      "clause": "push",
+      "conclusion": "Every legal insertion described on page twenty-three has a matching split in the first branch of the Lean step relation.",
+      "definitions": "Concatenating the two segments represents the old container, and placing the input head between them represents insertion at the chosen position.",
+      "dependencies": "The step definition uses list cons and concatenation and shares the test of the resulting container with the other moves.",
+      "hypotheses": "The input must have a head and the new container must satisfy avoidance. The output is identical before and after a push.",
+      "nonvacuity": "With no forbidden patterns, pushing the first input label into the empty container is a legal instance.",
+      "quantifiers": "A push chooses any split of the existing container into an initial segment and the rest, and transfers precisely the current input head.",
+      "scope_and_credit": "The push comes from the machine definition on page twenty-three. The extension on page twenty-eight changes the choice of pop position.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty container cannot pop. At range one only the first entry is eligible, and if fewer entries are stored than the range, every stored entry is eligible.",
+      "clause": "pop",
+      "conclusion": "Exactly the selected entry is appended to the output, the input is preserved, and every permitted position has a representation by a prefix and suffix.",
+      "definitions": "The chosen entry follows the prefix and precedes the suffix. Removing that entry joins the two segments and leaves their internal order intact.",
+      "dependencies": "The prefix length expresses the positional restriction directly using natural-number comparison, and list append preserves chronological output order.",
+      "hypotheses": "The container must have an entry at the chosen position, the number of preceding entries is strictly below the range, and the resulting container avoids the input patterns.",
+      "nonvacuity": "A one-entry container can pop its entry at every positive range. With two entries and range two the second entry is also eligible.",
+      "quantifiers": "The move chooses a stored entry by its prefix length, with exactly the positions whose zero-based index is smaller than the pop range.",
+      "scope_and_credit": "The phrase about removing any of the leftmost entries on page twenty-eight is the extension introduced by Vatter and the direct source of this branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No bypass is available after input exhaustion. An allowed empty container may stay empty while input is transferred directly.",
+      "clause": "bypass",
+      "conclusion": "The move advances input and extends output by one while preserving the container word exactly, as described in the paper.",
+      "definitions": "The bypass branch keeps the middle component and appends the input head to the output using list concatenation.",
+      "dependencies": "The final branch of step implements bypass with the same post-move invariant used for push and pop.",
+      "hypotheses": "A nonempty input and the common container avoidance condition supply the requirements for this move, with no additional restriction on the input head.",
+      "nonvacuity": "A single input entry can bypass from the initial state when the empty container is allowed, independently of the positive pop range.",
+      "quantifiers": "A bypass is available for each state with an input head and a valid container, and it transfers exactly that head.",
+      "scope_and_credit": "Vatter lists bypass on page twenty-three. It remains one of the three moves when only the pop position rule is extended.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reflexive case accounts for length zero whenever the initial empty container is allowed. A nonempty input requires actual moves to reach the final state.",
+      "clause": "complete-run",
+      "conclusion": "The terminal configuration requires that all input labels have exited into the output, so intermediate configurations do not count as outputs.",
+      "definitions": "A completed state has empty input and an empty container, with the candidate output as its third component.",
+      "dependencies": "Relation.ReflTransGen is the finite reachability relation over the three legal moves with the specified initial and final configurations.",
+      "hypotheses": "The run begins with allowed empty storage. Each move conserves labels across the three lists and validates the next container.",
+      "nonvacuity": "All-bypass runs from the identity are legal for every class containing the empty permutation and witness completed runs for each length.",
+      "quantifiers": "For each candidate permutation the generator asks for some finite legal sequence of moves leading to that output.",
+      "scope_and_credit": "Page twenty-three defines the generated permutation by completion of a run. The paper’s question concerns generation across all input lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty witness gives the class of all permutations. The singleton set containing the empty pattern gives the empty output class when there is no legal initial state.",
+      "clause": "finite-description-of-generated-class",
+      "conclusion": "The biconditional expresses equality of the generated and avoidance classes, including both generation from avoidance and avoidance by every generated permutation.",
+      "definitions": "Generation is reachability from increasing input. Deleting labels from a run preserves container avoidance and can only decrease a surviving pop position, so the generated set is a permutation class.",
+      "dependencies": "The conclusion uses only the local generation and avoidance relations and Mathlib finite sets. Its scope rests on the page-three characterization of a basis.",
+      "hypotheses": "The container class has a finite avoidance presentation and the pop range is positive. The output comparison is restricted to genuine permutations.",
+      "nonvacuity": "For the unrestricted container all permutations are generated. For any allowed empty container the identity outputs exist, so the equivalence imposes substantive conditions.",
+      "quantifiers": "The existential finite output pattern set follows both universal choices. For that one witness, the equivalence is required for every valid output permutation.",
+      "scope_and_credit": "The clause answers exactly the explicitly posed finite-basis subquestion after Problem Five dot Thirteen. The single-position theorem and the special two-position stack result give part of its scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "399477b8edf03ffdc300896a7d2d225e13cd0f871b273db7983ca21663845fa1",
+  "repository": "lean4human/L4H-20261212-034747-8B6B-ExtendedPermutationMachinesPreserveFiniteBases",
+  "reviewer_operation": "site-review-65Hu03JGkOHCmRBfDkTtsdzDSz6vpZSqOisv0Qh6qhY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source on page twenty-eight independently asks whether every extended restricted-container machine with a finitely based container class has a finitely based generated class. Pages two and three identify the avoidance and basis definitions, and page twenty-three gives the three moves and the complete-run generation convention. Page twenty-eight changes only the permitted pop positions. The frozen statement uses the same class and pop quantifiers and asserts a finite avoidance presentation of all generated permutations by a membership equivalence. Minimal forbidden patterns of any finite avoidance presentation lie in its defining finite set. Every source condition is therefore represented, including generation from increasing input and the empty-state conventions.",
+  "source_digest": "df288388e24973650914ddd1ef0efbcb7966f9aaac7f75f082be736e8064e10b",
+  "target_id": "proposition"
+}
