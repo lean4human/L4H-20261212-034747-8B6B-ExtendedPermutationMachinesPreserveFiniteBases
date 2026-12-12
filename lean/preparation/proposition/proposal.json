@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation class is closed under taking subsequences and standardizing them by relative order. Its basis consists of the minimal permutations outside the class in this pattern order.",
+      "id": "pattern-order-and-basis",
+      "lean_fragment": "  let isPermutation (word : List ℕ) : Prop :=\n    word.Nodup ∧ ∀ value ∈ word, value < word.length\n  let contains (pat word : List ℕ) : Prop :=\n    ∃ positions : Fin pat.length → Fin word.length,\n      StrictMono positions ∧\n        ∀ i j : Fin pat.length,\n          (pat.get i < pat.get j ↔ word.get (positions i) < word.get (positions j))\n  let avoids (basis : Finset (List ℕ)) (word : List ℕ) : Prop :=\n    ∀ pat ∈ basis, ¬ contains pat word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C$ be a finitely based permutation class, and let $s\\ge 1$ be an integer.",
+      "id": "container-class-and-positive-pop-range",
+      "lean_fragment": "  ∀ (basis : Finset (List ℕ)), (∀ pat ∈ basis, isPermutation pat) →\n    ∀ (s : ℕ), 0 < s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each length $n$, the machine starts with increasing input $1,2,\\ldots,n$ and an empty container and output.",
+      "id": "initial-configuration",
+      "lean_fragment": "  let generates (basis : Finset (List ℕ)) (s : ℕ) (output : List ℕ) : Prop :=\n    avoids basis [] ∧\n      Relation.ReflTransGen (step basis s)\n        (List.range output.length, [], []) ([], [], output)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The container, read from left to right, must have the relative order of a permutation in $C$ throughout the run.",
+      "id": "container-invariant",
+      "lean_fragment": "  let step (basis : Finset (List ℕ)) (s : ℕ) (state next : State) : Prop :=\n    avoids basis next.2.1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A push inserts the next input entry anywhere in the container, subject to this condition.",
+      "id": "push",
+      "lean_fragment": "      ((∃ (value : ℕ) (input front back output : List ℕ),\n          state = (value :: input, front ++ back, output) ∧\n          next = (input, front ++ (value :: back), output)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pop takes any of the first $s$ entries that are present in the container and appends it to the output.",
+      "id": "pop",
+      "lean_fragment": "       (∃ (value : ℕ) (input front back output : List ℕ),\n          state = (input, front ++ (value :: back), output) ∧\n          front.length < s ∧\n          next = (input, front ++ back, output ++ [value])) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bypass appends the next input entry directly to the output.",
+      "id": "bypass",
+      "lean_fragment": "       (∃ (value : ℕ) (input container output : List ℕ),\n          state = (value :: input, container, output) ∧\n          next = (input, container, output ++ [value])))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generated permutation is the output of a run in which all entries have exited.",
+      "id": "complete-run",
+      "lean_fragment": "  let generates (basis : Finset (List ℕ)) (s : ℕ) (output : List ℕ) : Prop :=\n    avoids basis [] ∧\n      Relation.ReflTransGen (step basis s)\n        (List.range output.length, [], []) ([], [], output)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $G_s(C)$ be finitely based for every such $C$ and $s$? In other words, does there always exist a finite set $F$ of permutations such that $G_s(C)=\\operatorname{Av}(F)$, where $\\operatorname{Av}(F)$ consists of the permutations avoiding every pattern in $F$?",
+      "id": "finite-description-of-generated-class",
+      "lean_fragment": "      ∃ outputBasis : Finset (List ℕ),\n        (∀ pat ∈ outputBasis, isPermutation pat) ∧\n          ∀ output : List ℕ, isPermutation output →\n            (generates basis s output ↔ avoids outputBasis output)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7bdead5997bcece7ed388754d0b5a958ca2dc93",
+  "reading": {
+    "en": {
+      "contribution": "The target states that for every finitely based container class and every positive pop range, one finite set of forbidden permutation patterns characterizes all outputs from increasing input. It expresses the three moves and complete runs using relative order.",
+      "credit": "Vincent Vatter poses the finite-basis question in version two of his survey. Albert, Homberger, Pantone, Shar, and Vatter establish the single-position case. Atkinson gives the sorting basis for the stack with two push and two pop positions, and Vatter explains the transfer from sorting to generation by inversion.",
+      "motivation": "A finite list of excluded patterns describes which arrangements a restricted container can hold. The question asks whether the possible outputs still admit a finite list of exclusions when the machine can pop from several front positions.",
+      "statement": "Let $C$ be a finitely based permutation class, and let $s\\ge 1$ be an integer. Write $G_s(C)$ for the class of all permutations generated by the $(C,s)$-machine. Must $G_s(C)$ be finitely based for every such $C$ and $s$? In other words, does there always exist a finite set $F$ of permutations such that $G_s(C)=\\operatorname{Av}(F)$, where $\\operatorname{Av}(F)$ consists of the permutations avoiding every pattern in $F$?",
+      "title": "Do extended restricted-container machines preserve finite bases?"
+    },
+    "zh": {
+      "contribution": "目标断言，对每个有限基底容器类和每个正整数弹出范围，存在一组有限的禁用置换模式，恰好刻画递增输入所能生成的全部置换。形式化保留了三种操作、相对次序和运行结束条件。",
+      "credit": "Vincent Vatter 在综述第二版提出有限基底问题。Albert、Homberger、Pantone、Shar 和 Vatter 证明了单位置弹出的情形。Atkinson 给出两个压入位置和两个弹出位置的栈的排序基底，该特例的生成基底由取逆得到。",
+      "motivation": "有限禁用模式可以刻画容器所允许的排布。允许从前端多个位置弹出后，这些局部的有限限制是否仍能给出对所有输出的有限禁用刻画，是原文提出的问题。",
+      "statement": "设 $C$ 是有限基底的置换类，$s\\ge 1$ 是整数。记 $G_s(C)$ 为 $(C,s)$ 机器生成的所有置换组成的类。对每个这样的 $C$ 和 $s$，$G_s(C)$ 是否都有有限基底？也就是说，是否总存在有限置换集 $F$，使 $G_s(C)=\\operatorname{Av}(F)$？这里 $\\operatorname{Av}(F)$ 由避开 $F$ 中所有模式的置换组成。",
+      "title": "扩展受限容器机器是否保持基底有限？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034747-8B6B-ExtendedPermutationMachinesPreserveFiniteBases",
+  "review_scope": {
+    "boundary_cases": "The single-position limit recovers ordinary restricted-container machines. An empty input has the empty output if empty storage is permitted. The empty container class yields no legal runs, and the empty pattern alone excludes every output.",
+    "correspondence": {
+      "conclusion": "There exists a finite set of forbidden permutation patterns such that an arbitrary permutation is generated exactly when it avoids every member of the set.",
+      "correspondence": "Finite avoidance presentations represent exactly the finitely based classes. Uniformly shifting labels to start at zero preserves every comparison, and the three step branches preserve the positions and direction of every machine operation.",
+      "definitions": "A permutation uses distinct labels covering a finite initial segment. Containment selects an increasing subsequence with the same relative order. The container class and the output class are specified by pattern avoidance.",
+      "hypotheses": "The container class has a finite basis and the maximum number of front positions available for a pop is a positive integer. At each state the container must satisfy the same relative-order restriction.",
+      "reviewer": "site-review-65Hu03JGkOHCmRBfDkTtsdzDSz6vpZSqOisv0Qh6qhY",
+      "scope": "The proposition records Vatter’s explicit finite-basis subquestion. The preceding numbered question requests an analogous general basis theorem, and the earlier single-position theorem and special stack calculation supply partial results.",
+      "source_statement": "Vincent Vatter’s version two, page twenty-eight, asks immediately after Problem Five dot Thirteen whether each extended machine with a finitely based container class generates a class with a finite basis."
+    },
+    "dependencies": "The frozen definition imports Mathlib and uses standard finite sets, list operations, finite index types, and reflexive transitive closure. The paper supplies the mathematical definitions and the named partial literature results.",
+    "domains": "The input ranges over all finite avoidance presentations with valid permutation patterns and all positive natural pop ranges. Outputs range over permutations of arbitrary finite length.",
+    "nonvacuity": "The unrestricted container permits all permutations, while a container restricted to the empty permutation permits identity outputs through bypass at each length. Both are valid finite presentations.",
+    "preparer": "site-publication-b7bdead5997bcece7ed388754d0b5a958ca2dc93",
+    "reviewer": "site-review-65Hu03JGkOHCmRBfDkTtsdzDSz6vpZSqOisv0Qh6qhY",
+    "source_sha256": "df288388e24973650914ddd1ef0efbcb7966f9aaac7f75f082be736e8064e10b",
+    "target_digest": "9044e7972e11cefd87da0a62b635415bbaf01ebd72fa0330c9593b6fef1ef353"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincent Vatter"
+    ],
+    "locator": "Page twenty-eight, the unnumbered finite-basis question immediately after Problem Five dot Thirteen.",
+    "path": "README.md",
+    "prior_credit": "Albert, Homberger, Pantone, Shar, and Vatter proved the basis theorem for ordinary restricted-container machines in their Theorem One dot One, reproduced as Theorem Five dot Six in Vatter’s survey. Atkinson gave the basis for sorting by the stack with two push and two pop positions in his Theorem Four dot One. The generated class for the corresponding extended machine has the inverse basis by Vatter’s Proposition Five dot One.",
+    "revision": "b7bdead5997bcece7ed388754d0b5a958ca2dc93",
+    "sha256": "df288388e24973650914ddd1ef0efbcb7966f9aaac7f75f082be736e8064e10b"
+  },
+  "source_digest": "df288388e24973650914ddd1ef0efbcb7966f9aaac7f75f082be736e8064e10b",
+  "sources": {
+    "README.md": {
+      "sha256": "df288388e24973650914ddd1ef0efbcb7966f9aaac7f75f082be736e8064e10b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isPermutation (word : List ℕ) : Prop :=\n    word.Nodup ∧ ∀ value ∈ word, value < word.length\n  let contains (pat word : List ℕ) : Prop :=\n    ∃ positions : Fin pat.length → Fin word.length,\n      StrictMono positions ∧\n        ∀ i j : Fin pat.length,\n          (pat.get i < pat.get j ↔ word.get (positions i) < word.get (positions j))\n  let avoids (basis : Finset (List ℕ)) (word : List ℕ) : Prop :=\n    ∀ pat ∈ basis, ¬ contains pat word\n  let State := List ℕ × List ℕ × List ℕ\n  let step (basis : Finset (List ℕ)) (s : ℕ) (state next : State) : Prop :=\n    avoids basis next.2.1 ∧\n      ((∃ (value : ℕ) (input front back output : List ℕ),\n          state = (value :: input, front ++ back, output) ∧\n          next = (input, front ++ (value :: back), output)) ∨\n       (∃ (value : ℕ) (input front back output : List ℕ),\n          state = (input, front ++ (value :: back), output) ∧\n          front.length < s ∧\n          next = (input, front ++ back, output ++ [value])) ∨\n       (∃ (value : ℕ) (input container output : List ℕ),\n          state = (value :: input, container, output) ∧\n          next = (input, container, output ++ [value])))\n  let generates (basis : Finset (List ℕ)) (s : ℕ) (output : List ℕ) : Prop :=\n    avoids basis [] ∧\n      Relation.ReflTransGen (step basis s)\n        (List.range output.length, [], []) ([], [], output)\n  ∀ (basis : Finset (List ℕ)), (∀ pat ∈ basis, isPermutation pat) →\n    ∀ (s : ℕ), 0 < s →\n      ∃ outputBasis : Finset (List ℕ),\n        (∀ pat ∈ outputBasis, isPermutation pat) ∧\n          ∀ output : List ℕ, isPermutation output →\n            (generates basis s output ↔ avoids outputBasis output)\n",
+    "state": "preparing",
+    "target_digest": "9044e7972e11cefd87da0a62b635415bbaf01ebd72fa0330c9593b6fef1ef353"
+  },
+  "target_id": "proposition"
+}
